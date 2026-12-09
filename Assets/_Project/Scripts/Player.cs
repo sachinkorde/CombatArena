@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
@@ -9,7 +10,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private float attackCooldown = 1f;
     [SerializeField] private float lastAttackTime = 0f;
-    [SerializeField] private float nextattackTime = 0f;
+    [SerializeField] private float nextattackTime = 1.0f;
     [SerializeField] private float attackRadius = 1f;
     [SerializeField] private LayerMask enemyLayer;
     private CharacterController controller;
@@ -29,7 +30,7 @@ public class Player : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.Space) && Time.time >= nextattackTime)
         {
             Attack();
-            nextattackTime = Time.time + attackCooldown;
+            //nextattackTime = Time.time + attackCooldown;
         }
     }
 
@@ -44,19 +45,36 @@ public class Player : MonoBehaviour
         }
     }
 
+    private readonly HashSet<Collider> damagedEnemies = new HashSet<Collider>();
+
     private void Attack()
     {
+        Debug.Log("Player attacked!");
+
         nextattackTime = Time.time + attackCooldown;
 
         Vector3 center = transform.position + transform.forward * attackRange;
         Collider[] hitColliders = Physics.OverlapSphere(center, attackRadius, enemyLayer);
 
+        Debug.Log($"Number of enemies hit: {hitColliders.Length}");
+
+        damagedEnemies.Clear();
+
+        Debug.Log($"Damaged enemies cleared. Count: {damagedEnemies.Count}");
+
         foreach (Collider hitCollider in hitColliders)
         {
+            Debug.Log($"Processing hit on {hitCollider.name}. Damaged enemies count: {damagedEnemies.Count}");
+
+            //damagedEnemies.Add(hitCollider);
             Health enemyHealth = hitCollider.GetComponent<Health>();
-            if (enemyHealth != null)
+            Debug.Log(enemyHealth.name);
+            Debug.Log($"Hit {hitCollider.name} with attack. Enemy Health: {(enemyHealth != null ? enemyHealth.health.ToString() : "No Health Component")}");
+
+            if (enemyHealth != null && damagedEnemies.Add(hitCollider))
             {
                 enemyHealth.TakeDamage(attackDamage);
+                Debug.Log($"Attacked {hitCollider.name} for {attackDamage} damage.");
             }
         }
     }

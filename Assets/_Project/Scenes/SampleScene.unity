@@ -131,42 +131,16 @@ GameObject:
   - component: {fileID: 23761134}
   - component: {fileID: 23761133}
   - component: {fileID: 23761132}
-  - component: {fileID: 23761131}
   - component: {fileID: 23761136}
   - component: {fileID: 23761137}
   - component: {fileID: 23761138}
-  m_Layer: 0
-  m_Name: Enemy
+  m_Layer: 6
+  m_Name: Enemy.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!143 &23761131
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23761128}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!136 &23761132
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -276,15 +250,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   player: {fileID: 1476342854}
-  health: 100
+  health: 50
   moveSpeed: 3
   attackDamage: 5
   attackRange: 1
   attackCooldown: 1
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  nextAttackTime: 0
+  nextAttackTime: 1
 --- !u!114 &23761137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,8 +268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db2d4121d741254eba25979994514b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 5
-  maxHealth: 5
+  health: 50
+  maxHealth: 50
   isDead: 0
 --- !u!114 &23761138
 MonoBehaviour:
@@ -462,7 +433,7 @@ GameObject:
   - component: {fileID: 69320773}
   - component: {fileID: 69320775}
   - component: {fileID: 69320774}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -634,7 +605,7 @@ MonoBehaviour:
   playerScore: 0
   playerLives: 3
   playerHealth: {fileID: 1476342857}
-  enemyHealth: {fileID: 0}
+  enemyHealth: {fileID: 1922643601}
   popup: {fileID: 0}
 --- !u!4 &117480396
 Transform:
@@ -918,7 +889,7 @@ GameObject:
   - component: {fileID: 417740056}
   - component: {fileID: 417740058}
   - component: {fileID: 417740057}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1183,7 +1154,7 @@ GameObject:
   - component: {fileID: 664866632}
   - component: {fileID: 664866631}
   - component: {fileID: 664866630}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: PlayerHealth-Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1360,7 +1331,7 @@ GameObject:
   - component: {fileID: 735392943}
   - component: {fileID: 735392942}
   - component: {fileID: 735392941}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: PlayerHealth-Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1461,7 +1432,7 @@ GameObject:
   - component: {fileID: 759563895}
   - component: {fileID: 759563897}
   - component: {fileID: 759563896}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: healthImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1649,7 +1620,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!143 &1166808276
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1789,9 +1760,6 @@ MonoBehaviour:
   attackDamage: 5
   attackRange: 1
   attackCooldown: 1
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
   nextAttackTime: 0
 --- !u!114 &1166808282
 MonoBehaviour:
@@ -1979,15 +1947,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 5
-  attackDamage: 10
+  attackDamage: 15
   attackRange: 1.5
   attackCooldown: 1
   lastAttackTime: 0
-  nextattackTime: 0
-  attackRadius: 1
+  nextattackTime: 1
+  attackRadius: 5
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
 --- !u!114 &1476342857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2000,8 +1968,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db2d4121d741254eba25979994514b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 10
-  maxHealth: 10
+  health: 100
+  maxHealth: 100
   isDead: 0
 --- !u!114 &1476342858
 MonoBehaviour:
@@ -2303,7 +2271,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!143 &1576815406
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2443,9 +2411,6 @@ MonoBehaviour:
   attackDamage: 5
   attackRange: 1
   attackCooldown: 1
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
   nextAttackTime: 0
 --- !u!114 &1576815412
 MonoBehaviour:
@@ -2940,42 +2905,16 @@ GameObject:
   - component: {fileID: 1922643598}
   - component: {fileID: 1922643597}
   - component: {fileID: 1922643596}
-  - component: {fileID: 1922643595}
   - component: {fileID: 1922643600}
   - component: {fileID: 1922643601}
   - component: {fileID: 1922643602}
-  m_Layer: 0
-  m_Name: Enemy
+  m_Layer: 6
+  m_Name: Enemy.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!143 &1922643595
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1922643592}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!136 &1922643596
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3085,15 +3024,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   player: {fileID: 1476342854}
-  health: 100
+  health: 50
   moveSpeed: 3
   attackDamage: 5
   attackRange: 1
   attackCooldown: 1
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  nextAttackTime: 0
+  nextAttackTime: 1
 --- !u!114 &1922643601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3106,8 +3042,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4db2d4121d741254eba25979994514b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 5
-  maxHealth: 5
+  health: 50
+  maxHealth: 50
   isDead: 0
 --- !u!114 &1922643602
 MonoBehaviour:
@@ -3348,7 +3284,7 @@ GameObject:
   - component: {fileID: 2125739652}
   - component: {fileID: 2125739654}
   - component: {fileID: 2125739653}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: healthImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -9,8 +9,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int attackDamage = 5;
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float attackCooldown = 1f;
-    [SerializeField] private LayerMask playerLayer;
-    [SerializeField] private float nextAttackTime = 0f;
+    //[SerializeField] private LayerMask playerLayer;
+    [SerializeField] private float nextAttackTime = 1.0f;
 
     private Health playerHealth;
 
@@ -42,6 +42,7 @@ public class Enemy : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.TakeDamage(attackDamage);
+            Debug.Log($"Enemy attacked player for {attackDamage} damage.");
         }
     }
 }
