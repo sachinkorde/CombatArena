@@ -15,10 +15,19 @@ public class Player : MonoBehaviour
     [SerializeField] private LayerMask enemyLayer;
     private CharacterController controller;
 
+    [Header("Shooting")]
+    [SerializeField] private Bullet bulletPrefab;
+    [SerializeField] private Transform firePoint;
+    [SerializeField] private float shootCooldown = 0.25f;
+
+    private Health health;
+    private float nextShootTime;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         controller = GetComponent<CharacterController>();
+        health = GetComponent<Health>();
     }
 
     // Update is called once per frame
@@ -27,11 +36,14 @@ public class Player : MonoBehaviour
         if(GameManager.Instance.currentState != GameStates.Playing) return;
         Move();
 
-        if(Input.GetKeyDown(KeyCode.Space) && Time.time >= nextattackTime)
+        /*if(Input.GetKeyDown(KeyCode.Space) && Time.time >= nextattackTime)
         {
             Attack();
             //nextattackTime = Time.time + attackCooldown;
-        }
+        }*/
+
+        if (Input.GetMouseButton(0) && Time.time >= nextShootTime)
+            Shoot();
     }
 
     private void Move()
@@ -43,6 +55,33 @@ public class Player : MonoBehaviour
         {
             transform.forward = input;
         }
+    }
+
+    private void Shoot()
+    {
+        nextShootTime = Time.time + shootCooldown;
+
+        Vector3 dir = GetAimDirection();
+        transform.forward = dir;
+
+        Bullet bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(dir));
+        bullet.Init(health);
+    }
+
+    private Vector3 GetAimDirection()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Plane aimPlane = new Plane(Vector3.up, firePoint.position);
+
+        if (aimPlane.Raycast(ray, out float enter))
+        {
+            Vector3 dir = ray.GetPoint(enter) - transform.position;
+            dir.y = 0f;
+            if (dir.sqrMagnitude > 0.01f)
+                return dir.normalized;
+        }
+
+        return transform.forward;
     }
 
     private readonly HashSet<Collider> damagedEnemies = new HashSet<Collider>();
