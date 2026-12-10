@@ -22,12 +22,13 @@ public class Player : MonoBehaviour
 
     private Health health;
     private float nextShootTime;
-
+    private BulletPool bulletPool;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         controller = GetComponent<CharacterController>();
         health = GetComponent<Health>();
+        bulletPool = GetComponent<BulletPool>();
     }
 
     // Update is called once per frame
@@ -63,9 +64,7 @@ public class Player : MonoBehaviour
 
         Vector3 dir = GetAimDirection();
         transform.forward = dir;
-
-        Bullet bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(dir));
-        bullet.Init(health);
+        bulletPool.Spawn(firePoint.position, Quaternion.LookRotation(dir), health);
     }
 
     private Vector3 GetAimDirection()

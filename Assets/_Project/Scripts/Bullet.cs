@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class Bullet : MonoBehaviour
 {
@@ -7,23 +8,25 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float lifetime = 3f;
 
     private Health owner;
-    private bool hasHit;
+    private IObjectPool<Bullet> pool;
+    private float despawnTime;
+    private bool isActive;
 
-    public void Init(Health shooter)
+    public void Init(Health shooter, IObjectPool<Bullet> ownerPool)
     {
         owner = shooter;
-    }
-
-    private void Start()
-    {
-        Destroy(gameObject, lifetime);
+        pool = ownerPool;
+        despawnTime = Time.time + lifetime;
+        isActive = true;
     }
 
     private void Update()
     {
-        if (GameManager.Instance.currentState != GameStates.Playing)
+        if (!isActive) return;
+
+        if (GameManager.Instance.currentState != GameStates.Playing || Time.time >= despawnTime)
         {
-            Destroy(gameObject);
+            Despawn();
             return;
         }
 
@@ -32,15 +35,20 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (hasHit || other.GetComponent<Bullet>() != null) return;
+        if (!isActive || other.GetComponent<Bullet>() != null) return;
 
         Health target = other.GetComponentInParent<Health>();
         if (target != null && target == owner) return;
 
-        hasHit = true;
         if (target != null)
             target.TakeDamage(damage);
 
-        Destroy(gameObject);
+        Despawn();
+    }
+
+    private void Despawn()
+    {
+        isActive = false;
+        pool.Release(this);
     }
 }

@@ -30,9 +30,12 @@ public class Enemy : MonoBehaviour
     private bool isAttacking;
     private bool useLaserNext;
 
+    private BulletPool bulletPool;
+
     private void Awake()
     {
         health = GetComponent<Health>();
+        bulletPool = GetComponent<BulletPool>();
     }
 
     private void Start()
@@ -71,8 +74,9 @@ public class Enemy : MonoBehaviour
 
             Vector3 dir = player.position - firePoint.position;
             dir.y = 0f;
-            Bullet bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(dir));
-            bullet.Init(health);
+            bulletPool.Spawn(firePoint.position, Quaternion.LookRotation(dir), health);
+            //Bullet bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(dir));
+            //bullet.Init(health);
             yield return new WaitForSeconds(bulletInterval);
         }
 
