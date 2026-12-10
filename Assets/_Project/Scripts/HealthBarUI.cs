@@ -11,12 +11,11 @@ public class HealthBarUI : MonoBehaviour
 
     private void Start()
     {
-        slider.fillAmount = health.maxHealth;
-        slider.fillAmount = health.health;
+        slider.fillAmount = (float)health.health / health.maxHealth;
     }
 
     private void UpdateBar(int current, int max)
     {
-        slider.fillAmount = current;
+        slider.fillAmount = (float)current / max;
     }
 }

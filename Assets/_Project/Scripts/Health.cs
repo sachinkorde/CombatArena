@@ -34,4 +34,11 @@ public class Health : MonoBehaviour
         isDead = true;
         OnDeath?.Invoke();
     }
+
+    public void ResetHealth()
+    {
+        health = maxHealth;
+        isDead = false;
+        OnHealthChanged?.Invoke(health, maxHealth);
+    }
 }

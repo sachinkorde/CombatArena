@@ -123,4 +123,11 @@ public class Player : MonoBehaviour
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position + transform.forward * attackRange, attackRadius);
     }
+
+    public void Respawn(Vector3 position)
+    {
+        controller.enabled = false;
+        transform.position = position;
+        controller.enabled = true;
+    }
 }
