@@ -1,25 +1,19 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private Transform player;
-    [SerializeField] private int health = 100;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float startDelay = 2f;
     [SerializeField] private float preferredDistance = 6f;
-    [SerializeField] private int attackDamage = 5;
-    [SerializeField] private float attackRange = 1f;
-    [SerializeField] private float attackCooldown = 1f;
-    //[SerializeField] private LayerMask playerLayer;
-    [SerializeField] private float nextAttackTime = 1.0f;
+    [SerializeField] private float attackRange = 12f;
+    [SerializeField] private float attackCooldown = 2f;
     [SerializeField] private Transform firePoint;
 
     [Header("Bullets")]
     [SerializeField] private Bullet bulletPrefab;
-    [SerializeField] private float bulletsPerBurst = 3.0f;
+    [SerializeField] private int bulletsPerBurst = 3;
     [SerializeField] private float bulletInterval = 0.2f;
 
     [Header("Laser")]
@@ -30,17 +24,15 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float laserFireTime = 0.15f;
     [SerializeField] private float laserRange = 20f;
 
-
+    private Health health;
     private float activateTime;
+    private float nextAttackTime;
     private bool isAttacking;
     private bool useLaserNext;
 
-
-    private Health playerHealth;
-
     private void Awake()
     {
-        playerHealth = player.GetComponent<Health>();
+        health = GetComponent<Health>();
     }
 
     private void Start()
@@ -50,13 +42,9 @@ public class Enemy : MonoBehaviour
         laserLine.enabled = false;
     }
 
-    void Update()
+    private void Update()
     {
-        /*if(GameManager.Instance.currentState != GameStates.Playing) return;
-
-        MoveTowardsPlayer();*/
-
-        if (GameManager.Instance.currentState!= GameStates.Playing) return;
+        if (GameManager.Instance.currentState != GameStates.Playing) return;
         if (Time.time < activateTime || isAttacking) return;
 
         Vector3 toPlayer = player.position - transform.position;
@@ -73,26 +61,6 @@ public class Enemy : MonoBehaviour
             StartCoroutine(useLaserNext ? LaserAttack() : BulletBurst());
     }
 
-    private void MoveTowardsPlayer()
-    {
-        Vector3 direction = (player.position - transform.position).normalized;
-        transform.position += direction * moveSpeed * Time.deltaTime;
-        if (Vector3.Distance(transform.position, player.position) <= attackRange && Time.time >= nextAttackTime)
-        {
-            AttackPlayer();
-            nextAttackTime = Time.time + attackCooldown;
-        }
-    }
-
-    private void AttackPlayer()
-    {
-        if (playerHealth != null)
-        {
-            playerHealth.TakeDamage(attackDamage);
-            Debug.Log($"Enemy attacked player for {attackDamage} damage.");
-        }
-    }
-
     private IEnumerator BulletBurst()
     {
         isAttacking = true;
@@ -103,7 +71,8 @@ public class Enemy : MonoBehaviour
 
             Vector3 dir = player.position - firePoint.position;
             dir.y = 0f;
-            Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(dir));
+            Bullet bullet = Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(dir));
+            bullet.Init(health);
             yield return new WaitForSeconds(bulletInterval);
         }
 
