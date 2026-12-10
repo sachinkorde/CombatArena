@@ -13,13 +13,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] private Player player;
-    [SerializeField] private Transform playerSpawnPoint;
-    [SerializeField] private Health playerHealth;
-    [SerializeField] private Health enemyHealth;
+    [SerializeField] private LevelData levelData;
     [SerializeField] private PopUp popup;
-    [SerializeField] private int maxLives = 3;
-    [SerializeField] private int pointsPerHit = 10;
 
     public GameStates currentState { get; private set; }
     public int Lives { get; private set; }
@@ -28,12 +23,28 @@ public class GameManager : MonoBehaviour
     public event Action<int> OnLivesChanged;
     public event Action<int> OnScoreChanged;
 
+    private Player player;
+    private Health playerHealth;
+    private Health enemyHealth;
+
     private void Awake()
     {
         Instance = this;
         currentState = GameStates.Playing;
-        Lives = maxLives;
+        Lives = levelData.MaxLives;
         Score = 0;
+
+        SpawnCharacters();
+    }
+
+    private void SpawnCharacters()
+    {
+        player = Instantiate(levelData.PlayerPrefab, levelData.PlayerSpawnPosition, Quaternion.identity);
+        Enemy enemy = Instantiate(levelData.EnemyPrefab, levelData.EnemySpawnPosition, Quaternion.identity);
+        enemy.Init(player.transform);
+
+        playerHealth = player.GetComponent<Health>();
+        enemyHealth = enemy.GetComponent<Health>();
     }
 
     private void OnEnable()
@@ -65,7 +76,7 @@ public class GameManager : MonoBehaviour
     {
         if (currentState != GameStates.Playing) return;
 
-        Score += pointsPerHit;
+        Score += levelData.PointsPerHit;
         OnScoreChanged?.Invoke(Score);
     }
 
@@ -76,7 +87,7 @@ public class GameManager : MonoBehaviour
 
         if (Lives > 0)
         {
-            player.Respawn(playerSpawnPoint.position);
+            player.Respawn(levelData.PlayerSpawnPosition);
             playerHealth.ResetHealth();
             return;
         }

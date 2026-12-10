@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private Transform player;
+    private Transform player;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float startDelay = 2f;
     [SerializeField] private float preferredDistance = 6f;
@@ -43,6 +43,11 @@ public class Enemy : MonoBehaviour
         activateTime = Time.time + startDelay;
         nextAttackTime = activateTime;
         laserLine.enabled = false;
+    }
+
+    public void Init(Transform target)
+    {
+        player = target;
     }
 
     private void Update()
